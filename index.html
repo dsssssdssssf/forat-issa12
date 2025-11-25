@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الفرات - موقع شخصي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* الأساسيات */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #a0c8ff;
+            --secondary-color: #4a90e2;
+            --glass-bg: rgba(15, 15, 35, 0.3);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --text-light: #e0e0e0;
+            --text-lighter: #c0d6ff;
+        }
+
+        body {
+            background: #000000;
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* شريط التنقل */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 50px;
+            border: 1px solid var(--glass-border);
+            padding: 12px 25px;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-item {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-item:hover::before {
+            left: 100%;
+        }
+
+        .nav-item:hover {
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #000;
+            box-shadow: 0 4px 15px rgba(160, 200, 255, 0.4);
+        }
+
+        /* خلفية النجوم */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            animation: twinkle 5s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        /* التصميم الزجاجي المحسن */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            padding: 25px;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.4), 
+                transparent);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.8),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        /* الهيدر */
+        header {
+            padding: 100px 20px 40px;
+            text-align: center;
+        }
+
+        .profile-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 25px;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+            transition: all 0.5s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05) rotate(5deg);
+            box-shadow: 0 0 50px rgba(160, 200, 255, 0.3);
+        }
+
+        .profile-text {
+            max-width: 800px;
+            text-align: center;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #ffffff, var(--primary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            from {
+                text-shadow: 0 0 10px rgba(160, 200, 255, 0.5);
+            }
+            to {
+                text-shadow: 0 0 20px rgba(160, 200, 255, 0.8), 0 0 30px rgba(160, 200, 255, 0.6);
+            }
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--text-lighter);
+            margin-bottom: 20px;
+        }
+
+        .description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        /* تصميم الأيقونات الزجاجية المتطورة */
+        .advanced-icons {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 60px 0;
+            padding: 30px 20px;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .advanced-icons .glass {
+            position: relative;
+            width: 220px;
+            height: 260px;
+            background: linear-gradient(#fff2, transparent);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 25px rgba(0, 0, 0, 0.25);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: 0.5s;
+            border-radius: 10px;
+            margin: 0 -30px;
+            backdrop-filter: blur(10px);
+            transform: rotate(calc(var(--r) * 1deg));
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .advanced-icons:hover .glass {
+            transform: rotate(0deg);
+            margin: 0 20px;
+        }
+
+        .advanced-icons .glass::before {
+            content: attr(data-text);
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .advanced-icons .glass svg {
+            font-size: 4em;
+            fill: #fff;
+            margin-bottom: 30px;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+            transition: all 0.3s ease;
+        }
+
+        .advanced-icons .glass:hover svg {
+            transform: scale(1.2);
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.8));
+        }
+
+        /* الأقسام الرئيسية */
+        .section-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .programming-section,
+        .image-section {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .programming-img,
+        .image-section .image {
+            width: 100%;
+            max-width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.4s ease;
+        }
+
+        .programming-img:hover,
+        .image-section .image:hover {
+            transform: scale(1.03);
+        }
+
+        .programming-text,
+        .image-section .text {
+            flex: 1;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(100, 150, 255, 0.5);
+        }
+
+        /* قسم البطاقة المضافة */
+        .card-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .card-container {
+            position: relative;
+            background: black;
+            width: 100%;
+            max-width: 300px;
+            height: 200px;
+            margin: 0 auto;
+            transition: all 0.7s;
+        }
+
+        .card-content {
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 20px;
+            background: white;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+        }
+
+        .card-container:hover .card-content {
+            transition-duration: 1s;
+            transform: translateY(-64px);
+        }
+
+        .card-content p:first-child {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #6b7280;
+            font-family: serif;
+        }
+
+        .card-content p:nth-child(2) {
+            padding-left: 40px;
+            padding-right: 40px;
+            font-size: 0.625rem;
+            color: #374151;
+            text-align: center;
+        }
+
+        .card-content p:nth-child(3) {
+            font-family: serif;
+            font-size: 0.625rem;
+            color: #374151;
+        }
+
+        .card-content p:last-child {
+            font-family: sans-serif;
+            font-size: 0.625rem;
+            color: #374151;
+            padding-top: 20px;
+        }
+
+        .seal {
+            background-color: #f43f5e;
+            color: #9f1239;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            z-index: 40;
+            font-size: 0.625rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            clip-path: polygon(50% 0%, 80% 10%, 100% 35%, 100% 70%, 80% 90%, 50% 100%, 20% 90%, 0% 70%, 0% 35%, 20% 10%);
+            transition: all 1s;
+            border: 4px solid #831843;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .card-container:hover .seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0) rotate(180deg);
+        }
+
+        .tp {
+            transition: all 1s;
+            background-color: #262626;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            clip-path: polygon(50% 50%, 100% 0, 0 0);
+        }
+
+        .card-container:hover .tp {
+            transition-duration: 1s;
+            clip-path: polygon(50% 0%, 100% 0, 0 0);
+        }
+
+        .lft {
+            transition: all 0.7s;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #171717;
+            clip-path: polygon(50% 50%, 0 0, 0 100%);
+        }
+
+        .rgt {
+            transition: all 0.7s;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #262626;
+            clip-path: polygon(50% 50%, 100% 0, 100% 100%);
+        }
+
+        .btm {
+            transition: all 0.7s;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #171717;
+            clip-path: polygon(50% 50%, 100% 100%, 0 100%);
+        }
+
+        /* قسم المواقع */
+        .websites-section {
+            text-align: center;
+        }
+
+        .websites-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(100, 150, 255, 0.5);
+        }
+
+        /* التبديل الزجاجي */
+        .glass-radio-group {
+            --bg: rgba(255, 255, 255, 0.06);
+            --text: #e5e5e5;
+            display: flex;
+            position: relative;
+            background: var(--bg);
+            border-radius: 1rem;
+            backdrop-filter: blur(12px);
+            box-shadow:
+                inset 1px 1px 4px rgba(255, 255, 255, 0.2),
+                inset -1px -1px 6px rgba(0, 0, 0, 0.3),
+                0 4px 12px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            width: fit-content;
+            margin: 0 auto 50px;
+            max-width: 100%;
+        }
+
+        .glass-radio-group input {
+            display: none;
+        }
+
+        .glass-radio-group label {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 100px;
+            font-size: 14px;
+            padding: 0.8rem 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            color: var(--text);
+            position: relative;
+            z-index: 2;
+            transition: color 0.3s ease-in-out;
+        }
+
+        .glass-radio-group label:hover {
+            color: white;
+        }
+
+        .glass-radio-group input:checked + label {
+            color: #fff;
+        }
+
+        .glass-glider {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: calc(100% / 3);
+            border-radius: 1rem;
+            z-index: 1;
+            transition:
+                transform 0.5s cubic-bezier(0.37, 1.95, 0.66, 0.56),
+                background 0.4s ease-in-out,
+                box-shadow 0.4s ease-in-out;
+        }
+
+        /* Silver */
+        #glass-silver:checked ~ .glass-glider {
+            transform: translateX(0%);
+            background: linear-gradient(135deg, #c0c0c055, #e0e0e0);
+            box-shadow:
+                0 0 18px rgba(192, 192, 192, 0.5),
+                0 0 10px rgba(255, 255, 255, 0.4) inset;
+        }
+
+        /* Gold */
+        #glass-gold:checked ~ .glass-glider {
+            transform: translateX(100%);
+            background: linear-gradient(135deg, #ffd70055, #ffcc00);
+            box-shadow:
+                0 0 18px rgba(255, 215, 0, 0.5),
+                0 0 10px rgba(255, 235, 150, 0.4) inset;
+        }
+
+        /* Platinum */
+        #glass-platinum:checked ~ .glass-glider {
+            transform: translateX(200%);
+            background: linear-gradient(135deg, #d0e7ff55, #a0d8ff);
+            box-shadow:
+                0 0 18px rgba(160, 216, 255, 0.5),
+                0 0 10px rgba(200, 240, 255, 0.4) inset;
+        }
+
+        /* أيقونات المواقع */
+        .website-container {
+            position: relative;
+            height: 350px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 30px 0;
+        }
+
+        .website-icon {
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+            opacity: 0;
+            transform: translateY(50px) scale(0.8);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .website-icon.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            z-index: 10;
+        }
+
+        .website-icon.inactive {
+            opacity: 0;
+            transform: translateY(50px) scale(0.8);
+            z-index: 1;
+        }
+
+        .website-icon:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.8),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .website-icon i {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            transition: all 0.4s ease;
+        }
+
+        .website-icon h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(100, 150, 255, 0.5);
+        }
+
+        .website-icon p {
+            font-size: 0.95rem;
+            text-align: center;
+            color: var(--text-lighter);
+            line-height: 1.6;
+        }
+
+        .website-icon .visit-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .website-icon:hover .visit-btn {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        /* ألوان مختلفة لكل موقع */
+        .website-icon.site-1 i {
+            color: var(--primary-color);
+        }
+
+        .website-icon.site-2 i {
+            color: #4ade80;
+        }
+
+        .website-icon.site-3 i {
+            color: #ff6b6b;
+        }
+
+        /* قسم العناصر الجديدة */
+        .new-elements-section {
+            text-align: center;
+        }
+
+        .new-elements-section h2 {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(100, 150, 255, 0.5);
+        }
+
+        /* أنماط العناصر الجديدة */
+        .social-card {
+            max-width: fit-content;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-content: center;
+            justify-content: center;
+            gap: 1rem;
+            backdrop-filter: blur(15px);
+            box-shadow:
+                inset 0 0 20px rgba(255, 255, 255, 0.192),
+                inset 0 0 5px rgba(255, 255, 255, 0.274),
+                0 5px 5px rgba(0, 0, 0, 0.164);
+            transition: 0.5s;
+            margin: 20px auto;
+            background: var(--glass-bg);
+        }
+
+        .social-card:hover {
+            background: rgba(173, 173, 173, 0.05);
+        }
+
+        .social-card ul {
+            padding: 1rem;
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+            align-items: center;
+            justify-content: center;
+            align-content: center;
+            flex-wrap: wrap;
+        }
+
+        .social-card ul li {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .social-svg {
+            transition: all 0.3s;
+            padding: 1rem;
+            height: 60px;
+            width: 60px;
+            border-radius: 100%;
+            color: rgb(255, 174, 0);
+            fill: currentColor;
+            box-shadow:
+                inset 0 0 20px rgba(255, 255, 255, 0.3),
+                inset 0 0 5px rgba(255, 255, 255, 0.5),
+                0 5px 5px rgba(0, 0, 0, 0.164);
+        }
+
+        .social-text {
+            opacity: 0;
+            border-radius: 5px;
+            padding: 5px;
+            transition: all 0.3s;
+            color: rgb(255, 174, 0);
+            background-color: rgba(255, 255, 255, 0.3);
+            position: absolute;
+            z-index: 9999;
+            box-shadow:
+                -5px 0 1px rgba(153, 153, 153, 0.2),
+                -10px 0 1px rgba(153, 153, 153, 0.2),
+                inset 0 0 20px rgba(255, 255, 255, 0.3),
+                inset 0 0 5px rgba(255, 255, 255, 0.5),
+                0 5px 5px rgba(0, 0, 0, 0.082);
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+        }
+
+        /*isometric prooyection*/
+        .iso-pro {
+            transition: 0.5s;
+        }
+        .iso-pro:hover a > .social-svg {
+            transform: translate(15px, -15px);
+            border-radius: 100%;
+        }
+
+        .iso-pro:hover .social-text {
+            opacity: 1;
+            transform: translate(25px, -2px) skew(-5deg);
+        }
+
+        .iso-pro:hover .social-svg {
+            transform: translate(5px, -5px);
+        }
+
+        .iso-pro span {
+            opacity: 0;
+            position: absolute;
+            color: #1877f2;
+            border-color: #1877f2;
+            box-shadow:
+                inset 0 0 20px rgba(255, 255, 255, 0.3),
+                inset 0 0 5px rgba(255, 255, 255, 0.5),
+                0 5px 5px rgba(0, 0, 0, 0.164);
+            border-radius: 50%;
+            transition: all 0.3s;
+            height: 60px;
+            width: 60px;
+            top: 0;
+            left: 0;
+        }
+
+        .iso-pro:hover span {
+            opacity: 1;
+        }
+
+        .iso-pro:hover span:nth-child(1) {
+            opacity: 0.2;
+        }
+
+        .iso-pro:hover span:nth-child(2) {
+            opacity: 0.4;
+            transform: translate(5px, -5px);
+        }
+
+        .iso-pro:hover span:nth-child(3) {
+            opacity: 0.6;
+            transform: translate(10px, -10px);
+        }
+
+        .brutalist-button {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            width: 169px;
+            height: 60px;
+            background-color: #000;
+            color: #fff;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            border: 3px solid #fff;
+            outline: 3px solid #000;
+            box-shadow: 6px 6px 0 #00a4ef;
+            transition: all 0.1s ease-out;
+            padding: 0 15px;
+            box-sizing: border-box;
+            position: relative;
+            overflow: hidden;
+            margin: 20px auto;
+        }
+
+        .brutalist-button::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.8),
+                transparent
+            );
+            z-index: 1;
+            transition: none;
+            opacity: 0;
+        }
+
+        @keyframes slide {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+
+        .brutalist-button:hover::before {
+            opacity: 1;
+            animation: slide 2s infinite;
+        }
+
+        .brutalist-button:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 10px 10px 0 #000;
+            background-color: #000;
+            color: #fff;
+        }
+
+        .brutalist-button:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0 #00a4ef;
+            background-color: #fff;
+            color: #000;
+            border-color: #000;
+        }
+
+        .ms-logo {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1px;
+            width: 26px;
+            height: 26px;
+            margin-right: 8px;
+            flex-shrink: 0;
+            transition: transform 0.2s ease-out;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brutalist-button:hover .ms-logo {
+            transform: rotate(-10deg) scale(1.1);
+        }
+
+        .brutalist-button:active .ms-logo {
+            transform: rotate(10deg) scale(0.9);
+        }
+
+        .ms-logo-square {
+            width: 100%;
+            height: 100%;
+        }
+
+        .ms-logo-square:nth-child(1) {
+            background-color: #f25022;
+        }
+        .ms-logo-square:nth-child(2) {
+            background-color: #7fba00;
+        }
+        .ms-logo-square:nth-child(3) {
+            background-color: #00a4ef;
+        }
+        .ms-logo-square:nth-child(4) {
+            background-color: #ffb900;
+        }
+
+        .button-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+            transition: transform 0.2s ease-out;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brutalist-button:hover .button-text {
+            transform: skew(-5deg);
+        }
+
+        .brutalist-button:active .button-text {
+            transform: skew(5deg);
+        }
+
+        .button-text span:first-child {
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+
+        .button-text span:last-child {
+            font-size: 16px;
+            text-transform: uppercase;
+        }
+
+        /* زر المحادثة المتحرك */
+        .chat-toggle {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 70px;
+            height: 70px;
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-10px) rotate(5deg);
+            }
+        }
+
+        .chat-toggle:hover {
+            transform: scale(1.1) rotate(10deg);
+            animation: none;
+        }
+
+        /* تصميم المحادثة */
+        .chat-container {
+            position: fixed;
+            bottom: 120px;
+            left: 30px;
+            width: 350px;
+            height: 500px;
+            background: rgba(15, 15, 35, 0.9);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .chat-container.active {
+            display: flex;
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chat-header {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .chat-header i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .chat-header h3 {
+            font-size: 1.2rem;
+            color: #fff;
+        }
+
+        .chat-close {
+            margin-left: auto;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.3s ease;
+        }
+
+        .chat-close:hover {
+            opacity: 1;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            line-height: 1.4;
+            animation: messageAppear 0.3s ease;
+        }
+
+        @keyframes messageAppear {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #fff;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.ai {
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-bottom-left-radius: 4px;
+            backdrop-filter: blur(10px);
+        }
+
+        .chat-input {
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            color: #fff;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .chat-input input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px rgba(160, 200, 255, 0.3);
+        }
+
+        .chat-input input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .chat-input button {
+            padding: 12px 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 25px;
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(160, 200, 255, 0.4);
+        }
+
+        .typing-indicator {
+            display: none;
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px 16px;
+            border-radius: 18px;
+            border-bottom-left-radius: 4px;
+            color: rgba(255, 255, 255, 0.7);
+            font-style: italic;
+        }
+
+        .typing-indicator.active {
+            display: block;
+        }
+
+        /* تصميم الloader المتحرك */
+        .loader {
+            --color-one: #ffbf48;
+            --color-two: #be4a1d;
+            --color-three: #0afe0a80;
+            --color-four: #bf4a1d80;
+            --color-five: #ffbf4740;
+            --time-animation: 2s;
+            --size: 0.7;
+            position: relative;
+            border-radius: 50%;
+            transform: scale(var(--size));
+            box-shadow:
+                0 0 25px 0 var(--color-three),
+                0 20px 50px 0 var(--color-four);
+            animation: colorize calc(var(--time-animation) * 3) ease-in-out infinite;
+        }
+
+        .loader::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border-top: solid 1px var(--color-one);
+            border-bottom: solid 1px var(--color-two);
+            background: linear-gradient(180deg, var(--color-five), var(--color-four));
+            box-shadow:
+                inset 0 10px 10px 0 var(--color-three),
+                inset 0 -10px 10px 0 var(--color-four);
+        }
+
+        .loader .box {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(
+                180deg,
+                var(--color-one) 30%,
+                var(--color-two) 70%
+            );
+            mask: url(#clipping);
+            -webkit-mask: url(#clipping);
+        }
+
+        .loader svg {
+            position: absolute;
+        }
+
+        .loader svg #clipping {
+            filter: contrast(15);
+            animation: roundness calc(var(--time-animation) / 2) linear infinite;
+        }
+
+        .loader svg #clipping polygon {
+            filter: blur(7px);
+        }
+
+        .loader svg #clipping polygon:nth-child(1) {
+            transform-origin: 75% 25%;
+            transform: rotate(90deg);
+        }
+
+        .loader svg #clipping polygon:nth-child(2) {
+            transform-origin: 50% 50%;
+            animation: rotation var(--time-animation) linear infinite reverse;
+        }
+
+        .loader svg #clipping polygon:nth-child(3) {
+            transform-origin: 50% 60%;
+            animation: rotation var(--time-animation) linear infinite;
+            animation-delay: calc(var(--time-animation) / -3);
+        }
+
+        .loader svg #clipping polygon:nth-child(4) {
+            transform-origin: 40% 40%;
+            animation: rotation var(--time-animation) linear infinite reverse;
+        }
+
+        .loader svg #clipping polygon:nth-child(5) {
+            transform-origin: 40% 40%;
+            animation: rotation var(--time-animation) linear infinite reverse;
+            animation-delay: calc(var(--time-animation) / -2);
+        }
+
+        .loader svg #clipping polygon:nth-child(6) {
+            transform-origin: 60% 40%;
+            animation: rotation var(--time-animation) linear infinite;
+        }
+
+        .loader svg #clipping polygon:nth-child(7) {
+            transform-origin: 60% 40%;
+            animation: rotation var(--time-animation) linear infinite;
+            animation-delay: calc(var(--time-animation) / -1.5);
+        }
+
+        @keyframes rotation {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes roundness {
+            0% {
+                filter: contrast(15);
+            }
+            20% {
+                filter: contrast(3);
+            }
+            40% {
+                filter: contrast(3);
+            }
+            60% {
+                filter: contrast(15);
+            }
+            100% {
+                filter: contrast(15);
+            }
+        }
+
+        @keyframes colorize {
+            0% {
+                filter: hue-rotate(0deg);
+            }
+            20% {
+                filter: hue-rotate(-30deg);
+            }
+            40% {
+                filter: hue-rotate(-60deg);
+            }
+            60% {
+                filter: hue-rotate(-90deg);
+            }
+            80% {
+                filter: hue-rotate(-45deg);
+            }
+            100% {
+                filter: hue-rotate(0deg);
+            }
+        }
+
+        /* الفوتر */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #a0a0a0;
+        }
+
+        /* التجاوب مع الشاشات المختلفة */
+        @media (max-width: 768px) {
+            .navbar {
+                top: 10px;
+                padding: 8px 15px;
+                gap: 15px;
+            }
+            
+            .nav-item {
+                font-size: 0.9rem;
+                padding: 6px 12px;
+            }
+            
+            .advanced-icons .glass {
+                margin: 0;
+                transform: rotate(0deg);
+            }
+            
+            .advanced-icons:hover .glass {
+                margin: 0;
+            }
+            
+            .chat-container {
+                width: 300px;
+                height: 450px;
+                left: 20px;
+                bottom: 100px;
+            }
+            
+            .chat-toggle {
+                left: 20px;
+                bottom: 20px;
+                width: 60px;
+                height: 60px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                gap: 10px;
+            }
+            
+            .nav-item {
+                font-size: 0.8rem;
+                padding: 5px 10px;
+            }
+            
+            .chat-container {
+                width: 280px;
+                height: 400px;
+                left: 10px;
+                bottom: 90px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <a href="#home" class="nav-item active">الرئيسية</a>
+        <a href="#about" class="nav-item">عنّي</a>
+        <a href="#projects" class="nav-item">المشاريع</a>
+        <a href="#contact" class="nav-item">التواصل</a>
+    </nav>
+
+    <!-- خلفية النجوم -->
+    <div class="stars" id="stars"></div>
+
+    <!-- زر المحادثة المتحرك -->
+    <div class="chat-toggle" id="chatToggle">
+        <div class="loader">
+            <svg width="100" height="100" viewBox="0 0 100 100">
+                <defs>
+                    <mask id="clipping">
+                        <polygon points="0,0 100,0 100,100 0,100" fill="black"></polygon>
+                        <polygon points="25,25 75,25 50,75" fill="white"></polygon>
+                        <polygon points="50,25 75,75 25,75" fill="white"></polygon>
+                        <polygon points="35,35 65,35 50,65" fill="white"></polygon>
+                        <polygon points="35,35 65,35 50,65" fill="white"></polygon>
+                        <polygon points="35,35 65,35 50,65" fill="white"></polygon>
+                        <polygon points="35,35 65,35 50,65" fill="white"></polygon>
+                    </mask>
+                </defs>
+            </svg>
+            <div class="box"></div>
+        </div>
+    </div>
+
+    <!-- نافذة المحادثة -->
+    <div class="chat-container" id="chatContainer">
+        <div class="chat-header">
+            <i class="fas fa-robot"></i>
+            <h3>مساعد الذكاء الاصطناعي</h3>
+            <button class="chat-close" id="chatClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message ai">
+                مرحبا دوله معك مساعد الفرات 
+            </div>
+        </div>
+        <div class="typing-indicator" id="typingIndicator">
+            استنا خليني اكتب 
+        </div>
+        <div class="chat-input">
+            <input type="text" id="messageInput" placeholder="اكتب شو بدك مني ">
+            <button id="sendMessage">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- الهيدر -->
+    <header id="home">
+        <div class="profile-container">
+          <img src="222.png" alt="صورة الفرات" class="profile-img">
+            <div class="profile-text glass-card">
+                <h1>الفرات</h1>
+                <p class="tagline">مطور ويب ومصمم واجهات مستخدم</p>
+                <p class="description">
+                    مرحباً، أنا الفرات. مطور ويب متخصص في إنشاء مواقع وتطبيقات ويب مبتكرة. 
+                    لدي خبرة واسعة في مجال البرمجة وتصميم الواجهات، وأعمل باستمرار على تطوير مهاراتي 
+                    لمواكبة أحدث التقنيات في عالم التكنولوجيا. شغفي بالبرمجة يدفعني لابتكار حلول 
+                    إبداعية تلبي احتياجات المستخدمين وتقدم تجارب استخدام استثنائية.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- الأيقونات الزجاجية المتطورة -->
+    <section class="advanced-icons" id="about">
+        <div data-text="GitHub" style="--r:-15;" class="glass" onclick="window.open('#', '_blank')">
+            <svg viewBox="0 0 496 512" height="1em" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"
+                ></path>
+            </svg>
+        </div>
+        <div data-text="المشاريع" style="--r:5;" class="glass" onclick="window.open('#', '_blank')">
+            <svg viewBox="0 0 640 512" height="1em" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M392.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm80.6 120.1c-12.5 12.5-12.5 32.8 0 45.3L562.7 256l-89.4 89.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l112-112c12.5-12.5 12.5-32.8 0-45.3l-112-112c-12.5-12.5-32.8-12.5-45.3 0zm-306.7 0c-12.5-12.5-32.8-12.5-45.3 0l-112 112c-12.5 12.5-12.5 32.8 0 45.3l112 112c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l89.4-89.4c12.5-12.5 12.5-32.8 0-45.3z"
+                ></path>
+            </svg>
+        </div>
+        <div data-text="التواصل" style="--r:25;" class="glass" onclick="window.open('#', '_blank')">
+            <svg viewBox="0 0 576 512" height="1em" xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M64 64C28.7 64 0 92.7 0 128V384c0 35.3 28.7 64 64 64H512c35.3 0 64-28.7 64-64V128c0-35.3-28.7-64-64-64H64zm64 320H64V320c35.3 0 64 28.7 64 64zM64 192V128h64c0 35.3-28.7 64-64 64zM448 384c0-35.3 28.7-64 64-64v64H448zm64-192c-35.3 0-64-28.7-64-64h64v64zM288 160a96 96 0 1 1 0 192 96 96 0 1 1 0-192z"
+                ></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- قسم البرمجة -->
+    <section class="section-container" id="projects">
+        <div class="programming-section">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="صورة البرمجة" class="programming-img">
+            <div class="programming-text glass-card">
+                <h2 class="section-title">شغفي بالبرمجة</h2>
+                <p>
+منذ أن بدأت أقترب من عالم البرمجة وأنا أحمل داخلي رغبة كبيرة في أن أصبح مبرمجاً بارزاً يمتلك القدرة على تحويل الأفكار إلى واقع رقمي حي، ليس فقط من خلال الاعتماد على الأدوات الجاهزة، بل من خلال الفهم العميق لكيفية بناء الأشياء خطوة بخطوة. اليوم أستخدم الذكاء الاصطناعي لصناعة مواقع تبدو احترافية وتوفر علي الكثير من الوقت والجهد، لكنه في النهاية يعمل وفق الطريقة التي يفهمها هو، وليس كما أتخيلها أنا أو أخطط لها بدقة. فعندما أريد موقعاً بلمسة خاصة أو وظيفة معينة تتوافق مع رؤيتي، أكتشف أن الذكاء الاصطناعي يضع لي قالباً عاماً لا يعبر تماماً عما في ذهني. ومن هنا ازداد اقتناعي بأن تعلم البرمجة ليس رفاهية ولا مجرد مهارة إضافية، بل هو الطريق الوحيد الذي يمنحني السيطرة الكاملة على أفكاري، ويجعلني أكتب الشيفرات التي تعكس شخصيتي وطريقتي في التفكير. فأن أتعلم البرمجة يعني أنني لا أكتفي بالاستخدام، بل أشارك في الإبداع والتطوير، وأبني شيئاً يفهمني أنا قبل أن يفهمه أي نظام آخر. وكل خطوة أخطوها في هذا الطريق تجعل حلمي بأن أصبح مبرمجاً كبيراً أقرب وأوضح، وتعلمني أن الشغف الحقيقي لا يعتمد على الأدوات، بل على الإصرار والفهم والرغبة المستمرة في التعلم.
+                </p>
+                <p>
+                    أؤمن بقوة البرمجة في تغيير العالم وجعل الحياة أسهل للناس. لذلك أسعى دائماً لتعلم 
+                    المزيد وتطوير مهاراتي لتقديم أفضل الحلول التقنية.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الصورة الثانية -->
+    <section class="section-container">
+        <div class="image-section">
+            <div class="text glass-card">
+                <h2 class="section-title">الإنجازات والمشاريع</h2>
+                <p>
+على الرغم من أن رحلتي في البرمجة ما زالت في بدايتها، إلا أن الإنجازات والمشاريع التي عملت عليها أصبحت تشكل جزءاً مهماً من هويتي وتطوري في هذا المجال. فقد بدأت أولاً بمشاريع بسيطة كنت أتعلم من خلالها أساسيات التصميم والتنفيذ، ومع كل تجربة جديدة كنت أرى تقدماً واضحاً في قدرتي على تحويل الفكرة إلى مشروع يعمل فعلياً. واحدة من أهم محطاتي كانت عندما استطعت إنشاء مواقع باستخدام الذكاء الاصطناعي، حيث ساعدني في إنتاج نماذج احترافية بسرعة، لكنه لم يكن كافياً لإظهار كل ما أطمح إليه. لذلك بدأت أضيف لمساتي الخاصة وأعدل على الأكواد بنفسي حتى تظهر النتيجة كما تخيلتها تماماً. ومع الوقت أنجزت أكثر من مشروع مرتبط بواجهات المستخدم وتصميم الصفحات وتحويل المحتوى إلى شكل منظم وجاهز للتسليم، سواء كان ذلك ضمن دراستي أو في المهام العملية مثل مشروع BTEC الذي وفر لي فرصة للتعامل مع موقع كامل يشمل التمارين والتغذية وأهداف اللياقة. هذه المشاريع علمتني كيف أواجه المشاكل التقنية وأبحث عن حلول عملية، وكيف أدير وقتي وأركز على التفاصيل التي تمنح أي عمل قيمة قوية. كل إنجاز بالنسبة لي ليس مجرد خطوة تم الانتهاء منها، بل دليل واضح على أنني أقترب من بناء مستقبل أوسع في عالم البرمجة، وأن ما أعمل عليه اليوم سيكون الأساس الذي يقودني غداً نحو مشاريع أكبر وأكثر احترافية.
+                </p>
+                <p>
+                    أفتخر بكل مشروع أعمل عليه وأسعى دائماً لتحقيق أعلى معايير الجودة والأداء. 
+                    أعتقد أن النجاح الحقيقي يكمن في رضا العملاء وتحقيق أهدافهم من خلال الحلول التقنية المقدمة.
+                </p>
+            </div>
+            <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80" alt="صورة الإنجازات" class="image">
+        </div>
+    </section>
+
+    <!-- قسم البطاقة المضافة -->
+    <section class="section-container">
+        <div class="card-section">
+            <div class="card">
+                <div class="card-container group">
+                    <div class="card-content">
+                        <p class="text-xl sm:text-2xl font-semibold text-gray-500 font-serif">
+                            Thank You
+                        </p>
+                        <p class="px-10 text-[10px] sm:text-[12px] text-gray-700">
+                            It's so nice that you had the time to view this idea
+                        </p>
+                        <p class="font-serif text-[10px] sm:text-[12px] text-gray-700">
+                            Wishing you a fantastic day ahead!
+                        </p>
+                        <p class="font-sans text-[10px] text-gray-700 pt-5">SMOOKYDEV</p>
+                    </div>
+                    <button class="seal">
+                        AL_Furat
+                    </button>
+                    <div class="tp"></div>
+                    <div class="lft"></div>
+                    <div class="rgt"></div>
+                    <div class="btm"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المواقع -->
+    <section class="section-container websites-section">
+        <h2>مواقعي الإلكترونية</h2>
+        
+       <div class="glass-radio-group">
+  <input type="radio" name="plan" id="glass-silver" checked>
+  <label for="glass-silver">متجر إلكتروني</label>
+
+  <input type="radio" name="plan" id="glass-gold">
+  <label for="glass-gold">فيزيو ون</label>
+
+  <input type="radio" name="plan" id="glass-platinum">
+  <label for="glass-platinum">منصة تعليمية</label>
+
+  <div class="glass-glider"></div>
+</div>
+
+        <!-- أيقونات المواقع -->
+        <div class="website-container">
+            <a href="https://example-site1.com" target="_blank" class="website-icon site-1 active">
+                <i class="fas fa-shopping-cart"></i>
+                <h3>متجر إلكتروني</h3>
+                <p>موقع تسوق إلكتروني متكامل مع نظام دفع آمن وإدارة مخزون متقدمة</p>
+                <div class="visit-btn">زيارة الموقع</div>
+            </a>
+            <a href="https://dsssssdssssf.github.io/Physio-One1/" target="_blank" class="website-icon site-2 inactive">
+                <i class="fas fa-heartbeat"></i>
+                <h3>فيزيو ون</h3>
+                <p>مركز متخصص في العلاج الطبيعي والفيزيوترابي مع أحدث التقنيات العلاجية</p>
+                <div class="visit-btn">زيارة الموقع</div>
+            </a>
+            <a href="
+https://dsssssdssssf.github.io/Nokhba20250/" target="_blank" class="website-icon site-3 inactive">
+                <i class="fas fa-graduation-cap"></i>
+                <h3>منصة تعليمية</h3>
+                <p>بيئة تعلم إلكتروني تفاعلية مع دورات متخصصة ونظام متابعة متقدم</p>
+                <div class="visit-btn">زيارة الموقع</div>
+            </a>
+        </div>
+    </section>
+
+    <!-- قسم العناصر الجديدة -->
+    <section class="section-container new-elements-section" id="contact">
+        <h2>تواصل معنا</h2>
+        
+        <!-- بطاقات وسائل التواصل الاجتماعي -->
+        <div class="social-card">
+            <ul>
+                <li class="iso-pro">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <a href="https://www.facebook.com/share/1AraQBtWBr/">
+                        <svg
+                            class="social-svg"
+                            xmlns="https://www.facebook.com/share/1AraQBtWBr/"
+                            viewBox="0 0 320 512"
+                        >
+                            <path
+                                d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"
+                            ></path>
+                        </svg>
+                    </a>
+                    <div class="social-text">Facebook</div>
+                </li>
+                <li class="iso-pro">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <a href="#">
+                        <svg
+                            viewBox="0 0 512 512"
+                            xmlns="
+"
+                            class="social-svg"
+                        >
+                            <path
+                                d="M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.583 298.558-298.558 298.558-59.452 0-114.68-17.219-161.137-47.106 8.447.974 16.568 1.299 25.34 1.299 49.055 0 94.213-16.568 130.274-44.832-46.132-.975-84.792-31.188-98.112-72.772 6.498.974 12.995 1.624 19.818 1.624 9.421 0 18.843-1.3 27.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969 7.797 30.214 12.67 47.431 13.319-28.264-18.843-46.781-51.005-46.781-87.391 0-19.492 5.197-37.36 14.294-52.954 51.655 63.675 129.3 105.258 216.365 109.807-1.624-7.797-2.599-15.918-2.599-24.04 0-57.828 46.782-104.934 104.934-104.934 30.213 0 57.502 12.67 76.67 33.137 23.715-4.548 46.456-13.32 66.599-25.34-7.798 24.366-24.366 44.833-46.132 57.827 21.117-2.273 41.584-8.122 60.426-16.243-14.292 20.791-32.161 39.308-52.628 54.253z"
+                            ></path>
+                        </svg>
+                    </a>
+                    <div class="social-text">Twitter</div>
+                </li>
+                <li class="iso-pro">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <a href="https://www.instagram.com/xie2.q?igsh=MTBrc2ZibWI0b3Nlag==">
+                        <svg
+                            viewBox="0 0 448 512"
+                            xmlns="https://www.instagram.com/xie2.q?igsh=MTBrc2ZibWI0b3Nlag=="
+                            class="social-svg"
+                        >
+                            <path
+                                d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"
+                            ></path>
+                        </svg>
+                    </a>
+                    <div class="social-text">Instagram</div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- زر التحميل من مايكروسوفت -->
+        <button class="brutalist-button">
+            <div class="ms-logo">
+                <div class="ms-logo-square"></div>
+                <div class="ms-logo-square"></div>
+                <div class="ms-logo-square"></div>
+                <div class="ms-logo-square"></div>
+            </div>
+            <div class="button-text">
+                <span>Get it from</span>
+                <span>Microsoft</span>
+            </div>
+        </button>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <p>© 2023 جميع الحقوق محفوظة | تصميم وتطوير الفرات</p>
+    </footer>
+
+    <script>
+        // إنشاء النجوم العشوائية
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starsCount = 200;
+            
+            for (let i = 0; i < starsCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const size = Math.random() * 2;
+                const delay = Math.random() * 5;
+                
+                star.style.left = `${left}%`;
+                star.style.top = `${top}%`;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.animationDelay = `${delay}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // التحكم في شريط التنقل
+        function setupNavigation() {
+            const navItems = document.querySelectorAll('.nav-item');
+            const sections = document.querySelectorAll('section, header');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = item.getAttribute('href').substring(1);
+                    
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    item.classList.add('active');
+                    
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        targetSection.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        }
+        
+        // التحكم في عرض المواقع
+        function setupWebsiteSwitcher() {
+            const radios = document.querySelectorAll('.glass-radio-group input');
+            const websites = document.querySelectorAll('.website-icon');
+            
+            radios.forEach((radio, index) => {
+                radio.addEventListener('change', () => {
+                    websites.forEach(website => {
+                        website.classList.remove('active');
+                        website.classList.add('inactive');
+                    });
+                    
+                    setTimeout(() => {
+                        websites[index].classList.remove('inactive');
+                        websites[index].classList.add('active');
+                    }, 100);
+                });
+            });
+        }
+        
+        // نظام المحادثة مع الذكاء الاصطناعي
+        function setupChatSystem() {
+            const chatToggle = document.getElementById('chatToggle');
+            const chatContainer = document.getElementById('chatContainer');
+            const chatClose = document.getElementById('chatClose');
+            const messageInput = document.getElementById('messageInput');
+            const sendMessage = document.getElementById('sendMessage');
+            const chatMessages = document.getElementById('chatMessages');
+            const typingIndicator = document.getElementById('typingIndicator');
+            
+            chatToggle.addEventListener('click', () => {
+                chatContainer.classList.toggle('active');
+            });
+            
+            chatClose.addEventListener('click', () => {
+                chatContainer.classList.remove('active');
+            });
+            
+            function sendUserMessage() {
+                const message = messageInput.value.trim();
+                if (message === '') return;
+                
+                addMessage(message, 'user');
+                messageInput.value = '';
+                
+                showTypingIndicator();
+                
+                setTimeout(() => {
+                    hideTypingIndicator();
+                    const aiResponse = generateAIResponse(message);
+                    addMessage(aiResponse, 'ai');
+                }, 1500);
+            }
+            
+            messageInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    sendUserMessage();
+                }
+            });
+            
+            sendMessage.addEventListener('click', sendUserMessage);
+            
+            function addMessage(text, sender) {
+                const messageElement = document.createElement('div');
+                messageElement.classList.add('message', sender);
+                messageElement.textContent = text;
+                chatMessages.appendChild(messageElement);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            function showTypingIndicator() {
+                typingIndicator.classList.add('active');
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            function hideTypingIndicator() {
+                typingIndicator.classList.remove('active');
+            }
+            
+            function generateAIResponse(userMessage) {
+                const responses = {
+                    'مرحبا': 'اه هلا هلا خصواتي كيفك ',
+                    'كويس ': 'الله يسعدك على طول ',
+                    'كس اختك': 'برنيك اختك اذا بتغلط ',
+                    'كس امك ': 'بدي انيجها ل امك يا ابن شرموطه ',
+                    'شرموط': 'بخلي فرات يفتحك هسا ',
+                    'بحبك ': 'بموت فيك تعال نيكني ',
+                    'اسمك': 'اسمي محمود الي ناكك ورا العامود ',
+                    'بتعرف شو اسمي ': 'عزبي مين ما كنت ',
+                    'سلام ': 'يلا انقلع منيك '
+                };
+                
+                const lowerMessage = userMessage.toLowerCase();
+                
+                for (const [key, response] of Object.entries(responses)) {
+                    if (lowerMessage.includes(key.toLowerCase())) {
+                        return response;
+                    }
+                }
+                
+                return responses.default;
+            }
+        }
+        
+        // استدعاء الدوال عند تحميل الصفحة
+        window.onload = function() {
+            createStars();
+            setupNavigation();
+            setupWebsiteSwitcher();
+            setupChatSystem();
+        };
+    </script>
+</body>
+</html>
